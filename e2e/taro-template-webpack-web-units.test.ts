@@ -10,8 +10,8 @@ import { closeWebpackCompiler, createWebpackCssCompilation } from './taro-templa
 const require = createRequire(import.meta.url)
 const { SourceMapConsumer } = createRequire(require.resolve('postcss/package.json'))('source-map-js')
 const webpackRequire = process.env.E2E_TARO_TEMPLATE_PUBLISHED === '1'
-  ? createRequire(path.resolve(__dirname, '../templates/taro-webpack-tailwindcss-v4/package.json'))
-  : createRequire(path.resolve(__dirname, '../package.json'))
+  ? createRequire(path.resolve(import.meta.dirname, '../templates/taro-webpack-tailwindcss-v4/package.json'))
+  : createRequire(path.resolve(import.meta.dirname, '../package.json'))
 const webpack = webpackRequire('webpack') as typeof import('webpack')
 
 describe('Taro Webpack 模板的生成后单位资产阶段', () => {

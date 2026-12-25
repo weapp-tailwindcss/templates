@@ -10,7 +10,7 @@ import { CANONICAL_TEMPLATE_CASES } from './canonicalTemplateMatrix'
 import { readTemplatePageConfigs } from './template-ide/config'
 import { readTemplateDependencyContract, TEMPLATE_PACKAGE_MANAGER, verifyInstalledTemplateDependency } from './templateContract'
 
-const repoRoot = path.resolve(__dirname, '..')
+const repoRoot = path.resolve(import.meta.dirname, '..')
 const templatesRoot = path.resolve(repoRoot, 'templates')
 const rawTailwindDirectiveRE = /(?:^|[;{}\n])\s*@(import\s+["']tailwindcss|tailwind|apply|theme|source)\b/
 const transformedClassMarkerRE = /_b[\w-]+_B/
@@ -142,7 +142,7 @@ describe('canonical template build smoke', () => {
     }
     if ('snapshotFiles' in item) {
       for (const file of item.snapshotFiles) {
-        await expect(await fs.readFile(path.resolve(root, item.outputDir, file), 'utf8')).toMatchFileSnapshot(path.resolve(__dirname, '__snapshots__', 'canonical-templates', item.template, file))
+        await expect(await fs.readFile(path.resolve(root, item.outputDir, file), 'utf8')).toMatchFileSnapshot(path.resolve(import.meta.dirname, '__snapshots__', 'canonical-templates', item.template, file))
       }
     }
 

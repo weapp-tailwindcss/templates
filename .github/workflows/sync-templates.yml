@@ -1,0 +1,38 @@
+name: Sync Templates
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * MON'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-templates
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm templates:sync
+      - run: pnpm templates:update-deps
+      - name: Commit synchronized templates
+        run: |
+          if test -n "$(git status --porcelain)"; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add templates templates.jsonc pnpm-lock.yaml
+            git commit -m "chore: sync templates"
+            git push
+          fi

@@ -1,0 +1,16 @@
+packages:
+  - .
+
+catalogs:
+  weappIdeCli:
+    weapp-ide-cli: ^6.4.11
+
+allowBuilds:
+  lefthook: false
+  '@babel/core': false
+  '@parcel/watcher': false
+  '@swc/core': true
+  esbuild: true
+  sharp: true
+
+minimumReleaseAge: 0

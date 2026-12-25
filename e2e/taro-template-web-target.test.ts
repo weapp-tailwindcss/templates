@@ -1,5 +1,5 @@
 import type { AcceptedPlugin } from '@weapp-tailwindcss/postcss/transform'
-import type { UserDefinedOptions } from '../packages/weapp-tailwindcss/src/types'
+import type { UserDefinedOptions } from 'weapp-tailwindcss/webpack'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import process from 'node:process'
@@ -12,7 +12,7 @@ import { loadTemplate } from './taro-template-web-target/template-config'
 import { runWebpackCssStages } from './taro-template-web-target/webpack-css-stages'
 import { readTemplateDependencyContract, verifyInstalledTemplateDependency } from './templateContract'
 
-const repoRoot = path.resolve(__dirname, '..')
+const repoRoot = path.resolve(import.meta.dirname, '..')
 const require = createRequire(import.meta.url)
 const templates = ['taro-vite-tailwindcss-v4', 'taro-webpack-tailwindcss-v4'] as const
 type Template = typeof templates[number]

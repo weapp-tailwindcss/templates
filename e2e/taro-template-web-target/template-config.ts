@@ -1,5 +1,5 @@
 import type { Compiler } from 'webpack'
-import type { UserDefinedOptions } from '../../packages/weapp-tailwindcss/src/types'
+import type { UserDefinedOptions } from 'weapp-tailwindcss/webpack'
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
@@ -7,7 +7,7 @@ import process from 'node:process'
 import { runInNewContext } from 'node:vm'
 import ts from 'typescript'
 
-const repoRoot = path.resolve(__dirname, '../..')
+const repoRoot = path.resolve(import.meta.dirname, '../..')
 export type TaroTemplate = 'taro-vite-tailwindcss-v4' | 'taro-webpack-tailwindcss-v4'
 export interface WebpackPluginInstance { apply: (compiler: Compiler) => void }
 interface WebpackPluginConstructor { new (...args: unknown[]): WebpackPluginInstance }

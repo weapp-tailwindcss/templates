@@ -3,7 +3,7 @@ import path from 'node:path'
 import process from 'node:process'
 import { execa } from 'execa'
 
-export const ROOT = process.cwd()
+export const ROOT = path.resolve(import.meta.dirname, '..')
 export const DEFAULT_TEMPLATES_JSONC = path.join(ROOT, 'templates.jsonc')
 export const TEMPLATE_CACHE_ROOT = path.join(ROOT, '.cache', 'template-repos')
 export const REMOVED_TEMPLATE_NAMES = new Set([

@@ -14,7 +14,7 @@ export interface CanonicalTemplateCase {
   snapshotFiles?: string[]
   styleTargets: string[]
   textTargets: string[]
-  source: 'templates' | 'starter'
+  source: 'templates'
 }
 
 export const CANONICAL_TEMPLATE_CASES = [
@@ -78,6 +78,26 @@ export const CANONICAL_TEMPLATE_CASES = [
       'dist/pages/index/index.json',
     ],
     snapshotFiles: ['app.json', 'app.wxss', 'pages/index/index.json', 'pages/index/index.wxml'],
+    styleTargets: ['dist/app.wxss'],
+    textTargets: ['dist/pages/index/index.wxml'],
+    source: 'templates',
+  },
+  {
+    name: 'gulp-tailwindcss-v4 weixin',
+    template: 'gulp-tailwindcss-v4',
+    kind: 'mini-program',
+    framework: 'native',
+    builder: 'gulp',
+    target: 'weapp',
+    cssEntry: 'src/app.css',
+    buildCommand: ['run', 'build'],
+    outputDir: 'dist',
+    requiredFiles: [
+      'dist/app.js',
+      'dist/app.json',
+      'dist/app.wxss',
+      'dist/pages/index/index.wxml',
+    ],
     styleTargets: ['dist/app.wxss'],
     textTargets: ['dist/pages/index/index.wxml'],
     source: 'templates',

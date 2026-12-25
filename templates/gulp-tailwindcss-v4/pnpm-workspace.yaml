@@ -1,0 +1,38 @@
+packages:
+  - .
+
+catalogs:
+  crossEnv:
+    cross-env: ^10.1.0
+  gulp5:
+    '@types/gulp': ^4.0.18
+    '@types/gulp-if': ^3.0.5
+    '@types/gulp-rename': ^2.0.7
+    gulp: ^5.0.1
+    gulp-if: ^3.0.0
+    gulp-postcss: ^10.0.0
+    gulp-rename: ^2.1.0
+    gulp-typescript: 6.0.0-alpha.1
+  miniApiTypings:
+    miniprogram-api-typings: ^5.3.2
+  postcss85:
+    postcss: 8.5.35
+  tailwindcss4:
+    tailwindcss: ^4.3.5
+  tsx:
+    tsx: ^4.23.16
+  typesNode2410:
+    '@types/node': ^26.6.12
+  typescript59:
+    typescript: ^6.0.3
+  weappTailwindcss:
+    weapp-tailwindcss: ^5.8.3
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+
+minimumReleaseAge: 0
+minimumReleaseAgeExclude:
+  - weapp-tailwindcss@5.8.3
+  - '@weapp-tailwindcss/postcss@4.1.3'

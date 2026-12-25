@@ -11,6 +11,7 @@
 - `taro-webpack-tailwindcss-v4` 支持 Taro Webpack
 - `mpx-tailwindcss-v4` 支持 Mpx
 - `weapp-vite-tailwindcss-v4` 支持原生小程序 Vite
+- `gulp-tailwindcss-v4` 支持 Gulp 原生小程序构建
 
 ## 常用命令
 

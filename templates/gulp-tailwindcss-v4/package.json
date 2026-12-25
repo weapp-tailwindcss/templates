@@ -1,0 +1,33 @@
+{
+  "name": "gulp-tailwindcss-v4",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gulp + native mini program + Tailwind CSS v4 canonical template",
+  "engines": {
+    "node": "^22.23.4 || ^24.22.1 || >=26.12.1"
+  },
+  "scripts": {
+    "build": "node --import tsx/esm ./node_modules/gulp/bin/gulp.js -f gulpfile.mjs",
+    "build:tt": "cross-env PLATFORM=tt node --import tsx/esm ./node_modules/gulp/bin/gulp.js -f gulpfile.mjs",
+    "up:pkg": "pnpm up -rLi"
+  },
+  "devDependencies": {
+    "@types/gulp": "catalog:gulp5",
+    "@types/gulp-if": "catalog:gulp5",
+    "@types/gulp-rename": "catalog:gulp5",
+    "@types/node": "catalog:typesNode2410",
+    "cross-env": "catalog:crossEnv",
+    "gulp": "catalog:gulp5",
+    "gulp-if": "catalog:gulp5",
+    "gulp-postcss": "catalog:gulp5",
+    "gulp-rename": "catalog:gulp5",
+    "gulp-typescript": "catalog:gulp5",
+    "miniprogram-api-typings": "catalog:miniApiTypings",
+    "postcss": "catalog:postcss85",
+    "tailwindcss": "catalog:tailwindcss4",
+    "tsx": "catalog:tsx",
+    "typescript": "catalog:typescript59",
+    "weapp-tailwindcss": "catalog:weappTailwindcss"
+  },
+  "packageManager": "pnpm@12.30.1"
+}
